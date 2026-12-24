@@ -1,13 +1,17 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="Dilip Sahu — Systems, AI & Security Engineer" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+  <img src="./assets/banner-light.svg" alt="Dilip Sahu — Systems, AI & Security Engineer" width="100%" />
+</picture>
 
 <br/><br/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-dilipsahu01.github.io-0ea5e9?style=for-the-badge&logo=vercel&logoColor=white)](https://dilipsahu01.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Dilip_Sahu-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dilip-sahu-7b8789324/)
-[![Email](https://img.shields.io/badge/Email-dilipsahu01022006%40gmail.com-ea4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dilipsahu01022006@gmail.com)
-[![GitHub](https://img.shields.io/github/followers/Dilipsahu01?label=Followers&style=for-the-badge&color=10b981&logo=github)](https://github.com/Dilipsahu01)
+[![Portfolio](https://img.shields.io/badge/Portfolio-dilipsahu01.github.io-1e40af?style=for-the-badge&logo=vercel&logoColor=white)](https://dilipsahu01.github.io/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Dilip_Sahu-334155?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dilip-sahu-7b8789324/)
+[![Email](https://img.shields.io/badge/Email-dilipsahu01022006%40gmail.com-0f766e?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dilipsahu01022006@gmail.com)
+[![GitHub](https://img.shields.io/github/followers/Dilipsahu01?label=Followers&style=for-the-badge&color=475569&logo=github)](https://github.com/Dilipsahu01)
 
 </div>
 
@@ -67,5 +71,9 @@ open_source:
 ---
 
 <div align="center">
-  <img src="./assets/architecture.svg" alt="Dilip Sahu Engineering Architecture — Edge, Cloud RAG, and Security" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg" />
+    <img src="./assets/architecture-light.svg" alt="Dilip Sahu Engineering Architecture — Edge, Cloud RAG, and Security" width="100%" />
+  </picture>
 </div>
