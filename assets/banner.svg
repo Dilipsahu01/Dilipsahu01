@@ -68,7 +68,7 @@
   <g transform="translate(34, 174)">
     <rect x="0" y="0" width="176" height="28" rx="6" fill="#0f293a" stroke="#0e7490" stroke-width="1"/>
     <circle cx="14" cy="14" r="3.5" fill="#22d3ee" class="dotPulse"/>
-    <text x="26" y="18.5" fill="#67e8f9" font-size="12" class="mono">5G Hackathon Top 50</text>
+    <text x="26" y="18.5" fill="#67e8f9" font-size="12" class="mono">5G Hackathon Top 35</text>
 
     <rect x="188" y="0" width="176" height="28" rx="6" fill="#0f2e26" stroke="#047857" stroke-width="1"/>
     <circle cx="202" cy="14" r="3.5" fill="#34d399" class="dotPulse"/>
