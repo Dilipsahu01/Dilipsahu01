@@ -13,6 +13,14 @@
 [![Email](https://img.shields.io/badge/Email-dilipsahu01022006%40gmail.com-0f766e?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dilipsahu01022006@gmail.com)
 [![GitHub](https://img.shields.io/github/followers/Dilipsahu01?label=Followers&style=for-the-badge&color=475569&logo=github)](https://github.com/Dilipsahu01)
 
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg" />
+  <img src="./assets/contributions-light.svg" alt="Dilip Sahu — 968 GitHub Contributions Graph" width="100%" />
+</picture>
+
 </div>
 
 ---
