@@ -2,7 +2,10 @@ name: Update Contribution Graph
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 * * * *"
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -10,6 +13,7 @@ permissions:
 
 jobs:
   update-graph:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,6 +33,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add assets/contributions-light.svg assets/contributions-dark.svg
           if ! git diff --cached --quiet; then
-            git commit -m "chore: auto-update GitHub contribution graph"
+            git commit -m "chore: auto-update GitHub contribution graph [skip ci]"
             git push
           fi
