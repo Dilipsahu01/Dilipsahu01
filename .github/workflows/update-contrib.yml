@@ -2,10 +2,13 @@ name: Update Contribution Graph
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/15 * * * *"
   push:
     branches:
       - main
+  repository_dispatch:
+    types:
+      - update-contrib
   workflow_dispatch:
 
 permissions:
