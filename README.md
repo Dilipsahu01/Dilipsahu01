@@ -11,7 +11,6 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-dilipsahu01.github.io-1e40af?style=for-the-badge&logo=vercel&logoColor=white)](https://dilipsahu01.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Dilip_Sahu-334155?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dilip-sahu-7b8789324/)
 [![Email](https://img.shields.io/badge/Email-dilipsahu01022006%40gmail.com-0f766e?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dilipsahu01022006@gmail.com)
-[![GitHub](https://img.shields.io/github/followers/Dilipsahu01?label=Followers&style=for-the-badge&color=475569&logo=github)](https://github.com/Dilipsahu01)
 
 <br/><br/>
 
