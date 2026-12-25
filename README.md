@@ -8,10 +8,12 @@
 
 <br/><br/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-dilipsahu01.github.io-1e40af?style=for-the-badge&logo=vercel&logoColor=white)](https://dilipsahu01.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Dilip_Sahu-334155?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dilip-sahu-7b8789324/)
-[![LeetCode](https://img.shields.io/badge/LeetCode-1832-0f766e?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/dilip_sahu01/)
-[![Email](https://img.shields.io/badge/Email-bt24cs028%40nitmz.ac.in-475569?style=for-the-badge&logo=gmail&logoColor=white)](mailto:bt24cs028@nitmz.ac.in)
+<p align="center">
+  <a href="https://dilipsahu01.github.io/"><img src="https://img.shields.io/badge/Portfolio-dilipsahu01.github.io-1e40af?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/dilip-sahu-7b8789324/"><img src="https://img.shields.io/badge/LinkedIn-Dilip_Sahu-334155?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <a href="https://leetcode.com/u/dilip_sahu01/"><img src="https://img.shields.io/badge/LeetCode-1832-0f766e?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode" /></a>
+  <a href="mailto:bt24cs028@nitmz.ac.in"><img src="https://img.shields.io/badge/Email-bt24cs028%40nitmz.ac.in-475569?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+</p>
 
 <br/><br/>
 
