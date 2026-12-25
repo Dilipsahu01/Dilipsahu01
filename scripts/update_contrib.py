@@ -1,34 +1,15 @@
 #!/usr/bin/env python3
-"""Fetch GitHub contribution calendar via `gh` CLI and render adaptive light/dark SVGs."""
+"""Fetch GitHub contribution calendar from public profile HTML and render adaptive light/dark SVGs."""
 
 from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
-import subprocess
+import re
 import sys
+import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
-
-QUERY = """
-query($userName:String!) {
-  user(login: $userName){
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks {
-          contributionDays {
-            contributionCount
-            date
-            weekday
-          }
-        }
-      }
-    }
-  }
-}
-"""
 
 THEMES = {
     "light": {
@@ -42,7 +23,6 @@ THEMES = {
         "pill_bg": "#f1f5f9",
         "pill_border": "#cbd5e1",
         "pill_text": "#1e293b",
-        "accent": "#1d4ed8",
         "cell_stroke": "#cbd5e1",
         "levels": ["#e2e8f0", "#bfdbfe", "#60a5fa", "#0f766e", "#1e3a8a"],
     },
@@ -57,7 +37,6 @@ THEMES = {
         "pill_bg": "#161b22",
         "pill_border": "#30363d",
         "pill_text": "#e2e8f0",
-        "accent": "#60a5fa",
         "cell_stroke": "#21262d",
         "levels": ["#161b22", "#172554", "#1d4ed8", "#0d9488", "#2dd4bf"],
     },
@@ -65,14 +44,49 @@ THEMES = {
 
 
 def fetch_calendar(username: str) -> dict:
-    raw = subprocess.check_output(
-        ["gh", "api", "graphql", "-f", f"query={QUERY}", "-f", f"userName={username}"],
-        text=True,
-    )
-    return json.loads(raw)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    url = f"https://github.com/users/{username}/contributions"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+
+    header_match = re.search(r"([0-9,]+)\s+contributions?\s+in the last year", html)
+    total_header = int(header_match.group(1).replace(",", "")) if header_match else None
+
+    tips: dict[str, int] = {}
+    for cid, count_str in re.findall(
+        r'<tool-tip[^>]*\bfor="(contribution-day-component-[^"]+)"[^>]*>(\d+|No)\s+contributions?',
+        html,
+    ):
+        tips[cid] = 0 if count_str == "No" else int(count_str)
+
+    days_by_week: dict[int, list[dict]] = {}
+    for tag in re.findall(r'<td\b[^>]*class="ContributionCalendar-day"[^>]*>', html):
+        date_m = re.search(r'\bdata-date="(\d{4}-\d{2}-\d{2})"', tag)
+        id_m = re.search(r'\bid="(contribution-day-component-(\d+)-(\d+))"', tag)
+        lvl_m = re.search(r'\bdata-level="(\d)"', tag)
+        if not (date_m and id_m and lvl_m):
+            continue
+        cid, weekday_s, week_s = id_m.group(1), id_m.group(2), id_m.group(3)
+        count = tips.get(cid, int(lvl_m.group(1)))
+        days_by_week.setdefault(int(week_s), []).append(
+            {
+                "date": date_m.group(1),
+                "weekday": int(weekday_s),
+                "level": int(lvl_m.group(1)),
+                "contributionCount": count,
+            }
+        )
+
+    weeks = []
+    for wi in sorted(days_by_week):
+        w_days = sorted(days_by_week[wi], key=lambda d: d["weekday"])
+        weeks.append({"contributionDays": w_days})
+
+    all_days = [d for w in weeks for d in w["contributionDays"]]
+    total = total_header if total_header is not None else sum(d["contributionCount"] for d in all_days)
+    return {"totalContributions": total, "weeks": weeks}
 
 
-def bucket(count: int) -> int:
+def bucket(count: int, fallback_level: int = 0) -> int:
     if count <= 0:
         return 0
     if count <= 2:
@@ -81,7 +95,7 @@ def bucket(count: int) -> int:
         return 2
     if count <= 11:
         return 3
-    return 4
+    return 4 if count >= 12 else fallback_level
 
 
 def compute_stats(cal: dict) -> dict:
@@ -160,7 +174,6 @@ def render_svg(cal: dict, stats: dict, theme_name: str) -> str:
 
     lines.append(f'  <line x1="28" y1="78" x2="872" y2="78" stroke="{t["divider"]}" stroke-width="1"/>')
 
-    # Month headers
     last_month = None
     for wi, week in enumerate(weeks):
         first_day = week["contributionDays"][0]["date"]
@@ -171,18 +184,16 @@ def render_svg(cal: dict, stats: dict, theme_name: str) -> str:
                 lines.append(f'  <text x="{x:.1f}" y="96" fill="{t["muted"]}" font-size="10.5" class="mono">{m}</text>')
         last_month = m
 
-    # Weekday labels
     for row, name in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
         y = grid_y + row * step + 9.5
         lines.append(f'  <text x="20" y="{y:.1f}" fill="{t["muted"]}" font-size="10" class="mono">{name}</text>')
 
-    # Heatmap cells
     for wi, week in enumerate(weeks):
         x = grid_x + wi * step
         for day in week["contributionDays"]:
             row = day["weekday"]
             y = grid_y + row * step
-            lvl = bucket(day["contributionCount"])
+            lvl = bucket(day["contributionCount"], day.get("level", 0))
             fill = t["levels"][lvl]
             stroke_attr = f' stroke="{t["cell_stroke"]}" stroke-width="0.6"' if lvl == 0 else ""
             lines.append(
@@ -190,7 +201,6 @@ def render_svg(cal: dict, stats: dict, theme_name: str) -> str:
                 f'<title>{day["date"]}: {day["contributionCount"]} contributions</title></rect>'
             )
 
-    # Footer legend
     lines.append(
         f'  <text x="28" y="231" fill="{t["muted"]}" font-size="11" class="mono">Current streak: {stats["current"]} days</text>'
     )
@@ -209,14 +219,9 @@ def render_svg(cal: dict, stats: dict, theme_name: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--user", default="Dilipsahu01")
-    parser.add_argument("--from-json", type=Path, default=None)
     args = parser.parse_args()
 
-    if args.from_json:
-        cal = json.loads(args.from_json.read_text())["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    else:
-        cal = fetch_calendar(args.user)
-
+    cal = fetch_calendar(args.user)
     stats = compute_stats(cal)
     assets_dir = Path(__file__).resolve().parent.parent / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)

@@ -18,7 +18,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg" />
-  <img src="./assets/contributions-light.svg" alt="Dilip Sahu — 968 GitHub Contributions Graph" width="100%" />
+  <img src="./assets/contributions-light.svg" alt="Dilip Sahu — GitHub Contributions Graph" width="100%" />
 </picture>
 
 </div>
@@ -52,10 +52,7 @@ focus:
 |---|---|---|
 | **DocumentIntelligence** | [Live Demo](https://document-intelligence-plateform.vercel.app) · [GitHub](https://github.com/Dilipsahu01/document-intelligence-plateform) | Multi-tenant RAG (`FastAPI`, `pgvector`+`tsvector` RRF, `ARQ`/`Redis`, `Next.js 16`, `RLS`) — **+19.5% Recall@5**, **+22.6% MRR**, CI/CD to 2 servers. |
 | **CyberGuard-AI** | [GitHub](https://github.com/Dilipsahu01/CyberGuard_AI_Application) · [APK](https://github.com/Dilipsahu01/CyberGuard_AI_Application/releases/download/v1.0.0/CyberGuard.AI.apk) | On-device Android scam-call detector (`Silero VAD`, streaming ASR, `INT8 MiniLM-L6` ONNX, Bloom filter) at **~30ms/chunk**. **Top 35 Winner — DoT 5G Hackathon.** |
-| **UQ-Trade** | [GitHub](https://github.com/Dilipsahu01/UQ-Trade) | Walk-forward probabilistic forecasting & uncertainty calibration on NIFTY 50 and BTC (`PyTorch`, `GP`, `Diebold–Mariano`). |
 | **TourAI** | [GitHub](https://github.com/Dilipsahu01/tourai_project) | FastAPI travel budget forecaster + 100-tree Random Forest feasibility scorer & LLM itinerary planner (**1st Place, ARTHKRITI AI**). |
-| **NITMZ Bus Tracker** | [GitHub](https://github.com/Dilipsahu01/nitmz-bus-tracker) | 240MHz ESP32 C++ dual GSM/Wi-Fi telemetry firmware with circular buffer & live `Leaflet.js` GPS dashboard. |
-| **Java Digit Recognizer** | [GitHub](https://github.com/Dilipsahu01/JavaDigitRecognizer) | Feed-forward neural network + backpropagation written purely in Core Java without ML frameworks. |
 
 ---
 
