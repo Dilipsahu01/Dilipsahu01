@@ -146,14 +146,28 @@ def render_svg(cal: dict, stats: dict, theme_name: str) -> str:
         f'      <stop offset="0%" stop-color="{t["bg_start"]}"/>',
         f'      <stop offset="100%" stop-color="{t["bg_end"]}"/>',
         "    </linearGradient>",
+        f'    <linearGradient id="cscan_{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">',
+        f'      <stop offset="0%" stop-color="{t["levels"][2]}" stop-opacity="0"/>',
+        f'      <stop offset="50%" stop-color="{t["levels"][3]}" stop-opacity="0.85"/>',
+        f'      <stop offset="100%" stop-color="{t["levels"][4]}" stop-opacity="0"/>',
+        "    </linearGradient>",
         "    <style>",
         '      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }',
         '      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }',
+        "      @keyframes cscan { 0% { transform: translateX(-220px); } 100% { transform: translateX(920px); } }",
+        "      @keyframes peakPulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }",
+        "      @keyframes liveDot { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }",
+        "      .cscan { animation: cscan 6s linear infinite; }",
+        "      .lvl4 { animation: peakPulse 3s ease-in-out infinite; }",
+        "      .liveDot { animation: liveDot 2.2s ease-in-out infinite; }",
         "    </style>",
         "  </defs>",
         f'  <rect x="2" y="2" width="896" height="244" rx="14" fill="url(#cbg_{theme_name})" stroke="{t["border"]}" stroke-width="1.5"/>',
-        f'  <text x="28" y="42" fill="{t["title"]}" font-size="25" font-weight="800" class="sans">{stats["total"]:,} Contributions</text>',
-        f'  <text x="28" y="64" fill="{t["sub"]}" font-size="12.5" class="mono">{escape(stats["range"])}  •  Public &amp; Private Activity</text>',
+        f'  <clipPath id="cclip_{theme_name}"><rect x="2" y="2" width="896" height="244" rx="14"/></clipPath>',
+        f'  <g clip-path="url(#cclip_{theme_name})"><rect class="cscan" x="0" y="2" width="220" height="2.6" fill="url(#cscan_{theme_name})"/></g>',
+        f'  <circle cx="34" cy="34" r="4.5" fill="{t["levels"][3]}" class="liveDot"/>',
+        f'  <text x="48" y="42" fill="{t["title"]}" font-size="25" font-weight="800" class="sans">{stats["total"]:,} Contributions</text>',
+        f'  <text x="28" y="64" fill="{t["sub"]}" font-size="12.5" class="mono">{escape(stats["range"])}  •  Live Public &amp; Private Activity</text>',
     ]
 
     pills = [
@@ -196,8 +210,9 @@ def render_svg(cal: dict, stats: dict, theme_name: str) -> str:
             lvl = bucket(day["contributionCount"], day.get("level", 0))
             fill = t["levels"][lvl]
             stroke_attr = f' stroke="{t["cell_stroke"]}" stroke-width="0.6"' if lvl == 0 else ""
+            cls_attr = ' class="lvl4"' if lvl == 4 else ""
             lines.append(
-                f'  <rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"{stroke_attr}>'
+                f'  <rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"{stroke_attr}{cls_attr}>'
                 f'<title>{day["date"]}: {day["contributionCount"]} contributions</title></rect>'
             )
 

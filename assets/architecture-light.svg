@@ -8,7 +8,16 @@
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
       @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+      @keyframes packet1 { 0% { transform: translateX(0px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(34px); opacity: 0; } }
+      @keyframes nodeCycle1 { 0%, 30% { stroke-width: 1.8; } 35%, 100% { stroke-width: 1.1; } }
+      @keyframes nodeCycle2 { 0%, 32% { stroke-width: 1.1; } 35%, 64% { stroke-width: 1.8; } 68%, 100% { stroke-width: 1.1; } }
+      @keyframes nodeCycle3 { 0%, 65% { stroke-width: 1.1; } 68%, 96% { stroke-width: 1.8; } 100% { stroke-width: 1.1; } }
       .flow { stroke-dasharray: 6 6; animation: dashFlow 1.5s linear infinite; }
+      .pkt1 { animation: packet1 1.8s ease-in-out infinite; }
+      .pkt2 { animation: packet1 1.8s ease-in-out 0.9s infinite; }
+      .n1 { animation: nodeCycle1 6s ease-in-out infinite; }
+      .n2 { animation: nodeCycle2 6s ease-in-out infinite; }
+      .n3 { animation: nodeCycle3 6s ease-in-out infinite; }
     </style>
   </defs>
 
@@ -17,7 +26,7 @@
 
   <!-- Node 1 -->
   <g transform="translate(24, 46)">
-    <rect x="0" y="0" width="256" height="106" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+    <rect x="0" y="0" width="256" height="106" rx="10" fill="#ffffff" stroke="#93c5fd" class="n1"/>
     <text x="16" y="26" fill="#1d4ed8" font-size="13" font-weight="700" class="mono">01 / EDGE &amp; EMBEDDED</text>
     <text x="16" y="50" fill="#334155" font-size="12" class="sans">• On-device VAD + ASR + LLM (&lt;30ms)</text>
     <text x="16" y="70" fill="#334155" font-size="12" class="sans">• ESP32 C++ GSM/Wi-Fi telemetry</text>
@@ -25,11 +34,12 @@
   </g>
 
   <line x1="284" y1="99" x2="318" y2="99" stroke="#2563eb" stroke-width="1.8" class="flow"/>
+  <circle cx="284" cy="99" r="3" fill="#2563eb" class="pkt1"/>
   <polygon points="316,94 324,99 316,104" fill="#2563eb"/>
 
   <!-- Node 2 -->
   <g transform="translate(324, 46)">
-    <rect x="0" y="0" width="256" height="106" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+    <rect x="0" y="0" width="256" height="106" rx="10" fill="#ffffff" stroke="#5eead4" class="n2"/>
     <text x="16" y="26" fill="#0f766e" font-size="13" font-weight="700" class="mono">02 / BACKEND &amp; RAG</text>
     <text x="16" y="50" fill="#334155" font-size="12" class="sans">• FastAPI + pgvector + tsvector RRF</text>
     <text x="16" y="70" fill="#334155" font-size="12" class="sans">• Deterministic number grounding</text>
@@ -37,14 +47,15 @@
   </g>
 
   <line x1="584" y1="99" x2="618" y2="99" stroke="#0f766e" stroke-width="1.8" class="flow"/>
+  <circle cx="584" cy="99" r="3" fill="#0f766e" class="pkt2"/>
   <polygon points="616,94 624,99 616,104" fill="#0f766e"/>
 
   <!-- Node 3 -->
   <g transform="translate(624, 46)">
-    <rect x="0" y="0" width="252" height="106" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+    <rect x="0" y="0" width="252" height="106" rx="10" fill="#ffffff" stroke="#a5b4fc" class="n3"/>
     <text x="16" y="26" fill="#4338ca" font-size="13" font-weight="700" class="mono">03 / SECURITY &amp; OSS</text>
     <text x="16" y="50" fill="#334155" font-size="12" class="sans">• OpenCV C++ &amp; Eclipse SW360</text>
-    <text x="16" y="70" fill="#334155" font-size="12" class="sans">• AES/DES/RSA in C &amp; Shaastra CTF</text>
-    <text x="16" y="90" fill="#64748b" font-size="11" class="mono">Cryptography  •  Core Java NN</text>
+    <text x="16" y="70" fill="#334155" font-size="12" class="sans">• RapidFuzz + SHA-256 Audit Logs</text>
+    <text x="16" y="90" fill="#64748b" font-size="11" class="mono">Shaastra CTF  •  Cryptography</text>
   </g>
 </svg>
