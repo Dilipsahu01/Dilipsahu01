@@ -1,3 +1,9 @@
+<p align="right">
+  <a href="https://github.com/Dilipsahu01"><img src="https://img.shields.io/badge/Theme-Auto_(Active)-0f766e?style=flat-square" alt="Theme: Auto" /></a>
+  <a href="https://github.com/Dilipsahu01/Dilipsahu01/blob/main/LIGHT.md"><img src="https://img.shields.io/badge/Light-Mode-475569?style=flat-square" alt="Switch to Light Mode" /></a>
+  <a href="https://github.com/Dilipsahu01/Dilipsahu01/blob/main/DARK.md"><img src="https://img.shields.io/badge/Dark-Mode-334155?style=flat-square" alt="Switch to Dark Mode" /></a>
+</p>
+
 <div align="center">
 
 <picture>
